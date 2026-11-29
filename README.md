@@ -1,4 +1,64 @@
-## Task Description
+# City Temperature Management API
+
+FastAPI application that stores cities and the history of their temperatures.
+
+## How to run
+
+```bash
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.sample .env             # optional, default values work too
+alembic upgrade head            # creates the SQLite database
+uvicorn main:app --reload
+```
+
+Open http://127.0.0.1:8000/docs to try the endpoints.
+
+## Endpoints
+
+| Method | URL | Description |
+|---|---|---|
+| POST | `/cities/` | Create a city (name must be unique) |
+| GET | `/cities/` | List of all cities |
+| GET | `/cities/{city_id}` | City details |
+| PUT | `/cities/{city_id}` | Update a city |
+| DELETE | `/cities/{city_id}` | Delete a city together with its temperature history |
+| POST | `/temperatures/update` | Fetch current temperature for every city and save it |
+| GET | `/temperatures/` | Temperature history (`skip`, `limit` for pagination) |
+| GET | `/temperatures/?city_id={city_id}` | Temperature history of one city |
+
+## Design choices
+
+- **Project structure**: every part of the API is a separate package
+  (`city`, `temperature`) with its own `models`, `schemas`, `crud` and
+  `router`; shared things live in `database.py`, `dependencies.py` and
+  `settings.py`.
+- **Async everywhere**: async SQLAlchemy (`aiosqlite` driver) and an async
+  `httpx.AsyncClient`. Temperatures for all cities are requested
+  concurrently with `asyncio.gather`.
+- **Dependency injection**: the database session (`get_db`) and the HTTP
+  client (`get_http_client`) are FastAPI dependencies, so they can be
+  replaced in tests via `app.dependency_overrides`.
+- **Weather source**: [Open-Meteo](https://open-meteo.com/) — free and needs
+  no API key. The city name is converted to coordinates with the geocoding
+  API, then the current `temperature_2m` is requested.
+- **Error handling**: if the weather service fails for one city, the other
+  cities are still updated; the response lists `updated` records and
+  `failed` cities with the reason. Duplicate city names return 400, unknown
+  ids return 404, invalid input returns 422.
+- **Migrations**: the database schema is managed with Alembic (async template).
+
+## Assumptions and simplifications
+
+- `date_time` is the moment the API saved the record, stored in UTC.
+- The first geocoding result is used for a city name; cities with the same
+  name in different countries are not distinguished.
+- Deleting a city deletes its temperature history as well.
+
+## Original task
+
+### Task Description
 
 You are required to create a FastAPI application that manages city data and their corresponding temperature data. The application will have two main components (apps):
 

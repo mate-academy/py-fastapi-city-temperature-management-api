@@ -1,0 +1,7 @@
+fastapi[standard]
+sqlalchemy[asyncio]>=2.0
+aiosqlite
+alembic
+pydantic-settings
+httpx
+uvicorn
