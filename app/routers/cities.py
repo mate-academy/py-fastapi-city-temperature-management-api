@@ -1,3 +1,5 @@
+from typing import Optional
+
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session
 
@@ -28,7 +30,7 @@ def create_city(
 @router.get("", response_model=list[schemas.City])
 def read_cities(
     skip: int = 0,
-    limit: int = 100,
+    limit: Optional[int] = None,
     db: Session = Depends(get_db),
 ) -> list[models.City]:
     return crud.get_cities(db=db, skip=skip, limit=limit)
