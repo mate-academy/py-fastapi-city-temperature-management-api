@@ -19,7 +19,7 @@ router = APIRouter(prefix="/temperatures", tags=["Temperatures"])
 async def update_temperatures(
     db: Session = Depends(get_db),
 ) -> list[models.Temperature]:
-    cities = crud.get_cities(db=db, limit=1000)
+    cities = crud.get_cities(db=db)
     if not cities:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

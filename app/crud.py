@@ -17,9 +17,12 @@ def get_city_by_name(db: Session, name: str) -> Optional[models.City]:
 def get_cities(
     db: Session,
     skip: int = 0,
-    limit: int = 100,
+    limit: Optional[int] = None,
 ) -> list[models.City]:
-    return db.query(models.City).offset(skip).limit(limit).all()
+    query = db.query(models.City).offset(skip)
+    if limit is not None:
+        query = query.limit(limit)
+    return query.all()
 
 
 def create_city(db: Session, city: schemas.CityCreate) -> models.City:
