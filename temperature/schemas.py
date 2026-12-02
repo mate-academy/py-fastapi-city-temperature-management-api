@@ -16,6 +16,7 @@ class TemperatureCreate(TemperatureBase):
 
 class Temperature(TemperatureBase):
     id: int
+    city_id : int
     city : City
 
     model_config = ConfigDict(from_attributes=True)
