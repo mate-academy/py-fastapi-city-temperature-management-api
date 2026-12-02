@@ -47,6 +47,6 @@ async def read_temperatures(
         city_id=city_id
     )
 
-@temperature_router.post("/temperatures/", response_model=List[Temperature])
+@temperature_router.post("/temperatures/update", response_model=List[Temperature])
 async def create_temperature(db: Annotated[AsyncSession, Depends(get_db)]):
     return await post_temperatures(db=db)
