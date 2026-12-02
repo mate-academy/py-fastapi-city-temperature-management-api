@@ -6,7 +6,8 @@ from city import schemas, models
 
 
 async def get_all_cities(db: AsyncSession):
-    return await db.scalars(select(models.City))
+    result = await db.scalars(select(models.City))
+    return result.all()
 
 
 async def get_city_by_name(db: AsyncSession, city_name: str):
