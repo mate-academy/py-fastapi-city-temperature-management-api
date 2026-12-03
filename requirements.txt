@@ -1,0 +1,6 @@
+fastapi==0.165.0
+uvicorn==0.54.0
+sqlalchemy==2.1.9
+aiosqlite==0.22.1
+alembic==1.20.1
+httpx==0.29.0
