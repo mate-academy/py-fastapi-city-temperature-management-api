@@ -57,4 +57,73 @@ Please submit the following:
     - A brief explanation of your design choices.
     - Any assumptions or simplifications you made.
 
-Good luck!
+## Implementation
+
+The application is organized into FastAPI routers, Pydantic schemas, SQLAlchemy models,
+async CRUD modules, and external weather-service integration:
+
+```text
+app/
+  main.py
+  database.py
+  models.py
+  schemas.py
+  crud/
+  routers/
+  services/
+tests/
+```
+
+City and temperature data are stored in SQLite using an async SQLAlchemy session
+(`aiosqlite`). Dependency injection provides one database session per request.
+Temperature updates use `httpx.AsyncClient` and the Open-Meteo geocoding and forecast
+APIs, so no third-party API key is required.
+
+### Assumptions
+
+- City names are resolved through Open-Meteo geocoding and the first matching location
+  is used.
+- A successful partial weather update stores available readings and ignores individual
+  city failures; an update fails with HTTP 502 only when no readings can be fetched.
+- Times are stored in UTC.
+
+## Setup
+
+Create and activate the virtual environment:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+## Run
+
+Start the development server from the project root:
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Open the interactive documentation at `http://127.0.0.1:8000/docs`.
+The SQLite database is created automatically as `city_temperature.db`.
+
+## API Summary
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | `/cities` | Create a city |
+| GET | `/cities` | List cities |
+| GET | `/cities/{city_id}` | Retrieve a city |
+| PUT | `/cities/{city_id}` | Update a city |
+| DELETE | `/cities/{city_id}` | Delete a city |
+| POST | `/temperatures/update` | Fetch and store current temperatures |
+| GET | `/temperatures` | List all temperature history |
+| GET | `/temperatures?city_id={city_id}` | List temperature history for a city |
+
+## Tests
+
+```powershell
+pytest
+```
