@@ -1,6 +1,5 @@
 import asyncio
 
-import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -9,7 +8,7 @@ from app.crud.temperatures import create_temperature, get_temperatures
 from app.database import get_db
 from app.models import City
 from app.schemas import TemperatureResponse
-from app.services.weather import WeatherService
+from app.services.weather import WeatherReading, WeatherService
 
 router = APIRouter(prefix="/temperatures", tags=["temperatures"])
 
@@ -30,8 +29,11 @@ async def update_temperatures(db: AsyncSession = Depends(get_db)):
     records = []
     failures = []
     for city, reading in zip(cities, readings):
-        if isinstance(reading, (httpx.HTTPError, ValueError)):
+        if isinstance(reading, BaseException):
             failures.append(f"{city.name}: {reading}")
+            continue
+        if not isinstance(reading, WeatherReading):
+            failures.append(f"{city.name}: Unexpected weather result: {reading!r}")
             continue
         record = await create_temperature(db, reading.city_id, reading.temperature)
         records.append(record)

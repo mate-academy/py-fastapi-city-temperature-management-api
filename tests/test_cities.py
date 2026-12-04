@@ -1,4 +1,5 @@
 import pytest
+import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
@@ -7,7 +8,7 @@ from app.main import app
 from app.services.weather import WeatherReading, WeatherService
 
 
-@pytest.fixture
+@pytest_asyncio.fixture
 async def client():
     engine = create_async_engine("sqlite+aiosqlite:///:memory:")
     session_factory = async_sessionmaker(engine, expire_on_commit=False)
@@ -78,3 +79,19 @@ async def test_temperature_update_and_filter(client, monkeypatch):
     filtered = await client.get(f"/temperatures?city_id={city['id']}")
     assert filtered.status_code == 200
     assert len(filtered.json()) == 1
+
+
+@pytest.mark.asyncio
+async def test_temperature_update_handles_unexpected_fetch_error(client, monkeypatch):
+    await client.post("/cities", json={"name": "Odesa"})
+
+    async def failing_fetch_temperature(self, city_id, city_name):
+        raise RuntimeError("unexpected provider failure")
+
+    monkeypatch.setattr(WeatherService, "fetch_temperature", failing_fetch_temperature)
+
+    response = await client.post("/temperatures/update")
+
+    assert response.status_code == 502
+    detail = response.json()["detail"]
+    assert "unexpected provider failure" in detail["errors"][0]
