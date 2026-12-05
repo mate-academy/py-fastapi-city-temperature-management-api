@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 import app.schemas as schemas
 import app.crud as crud
@@ -12,7 +12,7 @@ router = APIRouter(prefix="/temperatures", tags=["temperatures"])
 
 @router.post("/update", response_model=Dict[str, Any])
 async def update_temperatures(db: Session = Depends(get_db)):
-    cities = crud.get_cities(db, limit=1000000)
+    cities = crud.get_cities(db, limit=None)
 
     if not cities:
         raise HTTPException(status_code=404, detail="No cities in database")
@@ -31,17 +31,25 @@ async def update_temperatures(db: Session = Depends(get_db)):
         except Exception as e:
             errors.append({"city": city.name, "error": str(e)})
 
-    response = {
-        "updated_count": len(updated_temps),
-        "failed_count": len(errors),
-        "updated_temperatures": updated_temps,
-        "errors": errors
-    }
-
     if len(updated_temps) == 0 and len(errors) > 0:
         raise HTTPException(
             status_code=500,
             detail=f"Failed to update any cities. Errors: {errors}"
         )
 
-    return response
+    return {
+        "updated_count": len(updated_temps),
+        "failed_count": len(errors),
+        "updated_temperatures": updated_temps,
+        "errors": errors
+    }
+
+
+@router.get("/", response_model=List[schemas.Temperature])
+def read_temperatures(
+        skip: int = 0,
+        limit: int = 100,
+        city_id: Optional[int] = None,
+        db: Session = Depends(get_db)
+):
+    return crud.get_temperatures(db, skip=skip, limit=limit, city_id=city_id)
