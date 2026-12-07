@@ -1,8 +1,13 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.database import Base
-from src.temperature.models import Temperature
+
+
+if TYPE_CHECKING:
+    from src.temperature.models import Temperature
 
 
 class City(Base):
@@ -18,7 +23,7 @@ class City(Base):
     additional_info: Mapped[str | None] = mapped_column(
         String(255),
     )
-    temperatures: Mapped[list["Temperature"]] = mapped_column(
+    temperatures: Mapped[list["Temperature"]] = relationship(
         back_populates="city",
-        cascade="all, delete-orphan"
+        cascade="all, delete-orphan",
     )

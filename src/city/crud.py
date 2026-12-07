@@ -1,4 +1,5 @@
-from sqlalchemy import select, Sequence
+from collections.abc import Sequence
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.city import schemas
@@ -81,3 +82,11 @@ async def delete_city(
     await db.delete(db_city)
     await db.commit()
     return db_city
+
+
+async def get_all_cities_without_pagination(
+    db: AsyncSession
+) -> Sequence[models.City]:
+    query = select(models.City).order_by(models.City.id)
+    result = await db.scalars(query)
+    return result.all()

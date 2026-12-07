@@ -6,6 +6,7 @@ from src.database import Base, engine
 from src.city import models as city_models  # noqa: F401
 from src.temperature import models as temperature_models  # noqa: F401
 from src.city import router as city_router
+from src.temperature import router as temperature_router
 
 
 @asynccontextmanager
@@ -18,3 +19,4 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 app.include_router(city_router.router)
+app.include_router(temperature_router.router)
