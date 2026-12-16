@@ -1,28 +1,28 @@
 # Weather & Cities API
 
-FastAPI приложение для управления данными о городах и сбора истории температур.
+A FastAPI application for managing city data and collecting temperature history.
 
-## 🚀 Технологии
-- **FastAPI**: Современный веб-фреймворк.
-- **SQLAlchemy 2.0 (Async)**: ORM для работы с БД.
-- **SQLite + aiosqlite**: Асинхронная локальная база данных.
-- **Pydantic v2**: Валидация данных.
-- **httpx**: Асинхронный HTTP-клиент для получения погоды.
+## 🚀 Technologies
+- **FastAPI**: A modern web framework.
+- **SQLAlchemy 2.0 (Async)**: An ORM for database interactions.
+- **SQLite + aiosqlite**: An asynchronous local database.
+- **Pydantic v2**: Data validation.
+- **httpx**: An asynchronous HTTP client for fetching weather data.
 
-## 📦 Установка и запуск
+## 📦 Installation and Setup
 
-1. Клонируйте репозиторий и перейдите в папку проекта.
-2. Создайте виртуальное окружение и активируйте его:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # Для Windows: venv\Scripts\activate
-   ```
-3. Установите зависимости:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Запустите приложение:
-   ```bash
-   uvicorn app.main:app --reload
-   ```
-5. Документация Swagger будет доступно по адресу http://127.0.0.1:8000/docs.
+1. Clone the repository and navigate to the project folder.
+2. Create and activate a virtual environment:
+```bash
+python -m venv venv
+source venv/bin/activate  # For Windows: venv\Scripts\activate
+```
+3. Install the dependencies:
+```bash
+pip install -r requirements.txt
+```
+4. Run the application:
+```bash
+uvicorn app.main:app --reload
+```
+5. The Swagger documentation will be available at http://127.0.0.1:8000/docs.
