@@ -58,3 +58,93 @@ Please submit the following:
     - Any assumptions or simplifications you made.
 
 Good luck!
+
+
+# City and Temperature Management API
+
+A REST API built with FastAPI, SQLAlchemy ORM,
+Pydantic and SQLite.
+
+## Features
+
+- Create, retrieve, update and delete cities.
+- Retrieve current temperatures using Open-Meteo.
+- Fetch weather data asynchronously.
+- Store temperature history in SQLite.
+- Filter temperature records by city ID.
+- Automatic API documentation with Swagger UI.
+
+## Installation
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running the application
+
+```bash
+uvicorn main:app --reload
+```
+
+Swagger documentation:
+
+http://127.0.0.1:8000/docs
+
+## API Endpoints
+
+### Cities
+
+- POST /cities
+- GET /cities
+- GET /cities/{city_id}
+- PUT /cities/{city_id}
+- DELETE /cities/{city_id}
+
+### Temperatures
+
+- POST /temperatures/update
+- GET /temperatures
+- GET /temperatures?city_id=1
+
+## Design Choices
+
+The application uses separate API routers for cities
+and temperature records. Database operations are
+organized in the CRUD module.
+
+SQLAlchemy manages the SQLite database and Pydantic
+provides data validation and serialization.
+
+HTTPX and asyncio are used to fetch temperature data
+concurrently from the Open-Meteo API.
+
+## Assumptions
+
+- Temperatures are stored in degrees Celsius.
+- All timestamps represent UTC without a timezone suffix.
+- The first geocoding result is used for each city.
+- Temperature records are deleted when their city is deleted.
+- Each successful update creates new history records.
+- Failed weather requests do not prevent other cities
+  from being updated.
+- Internet access is required for temperature updates.
+
+## External API
+
+Weather data is provided by Open-Meteo:
+
+https://open-meteo.com/
