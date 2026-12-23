@@ -103,17 +103,25 @@ def delete_city(
 async def update_temperatures(
     db: Session = Depends(get_db),
 ) -> list[models.Temperature]:
-    cities = crud.get_cities(db=db, skip=0, limit=10000)
+    cities = crud.get_all_cities(db=db)
     if not cities:
         return []
 
     city_names = [city.name for city in cities]
     fetched = await weather.fetch_temperatures_for_cities(city_names)
 
+    missing_cities = [city.name for city in cities if city.name not in fetched]
+    if missing_cities:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail={
+                "message": "Failed to fetch temperature for all cities",
+                "missing_cities": missing_cities,
+            },
+        )
+
     saved_records: list[models.Temperature] = []
     for city in cities:
-        if city.name not in fetched:
-            continue
         temp_value, measured_at = fetched[city.name]
         record = crud.create_temperature(
             db=db,

@@ -1,6 +1,4 @@
-﻿from datetime import datetime
-
-from sqlalchemy.orm import Session
+﻿from sqlalchemy.orm import Session
 
 from app import models, schemas
 
@@ -19,6 +17,10 @@ def get_cities(
     limit: int = 100,
 ) -> list[models.City]:
     return db.query(models.City).offset(skip).limit(limit).all()
+
+
+def get_all_cities(db: Session) -> list[models.City]:
+    return db.query(models.City).order_by(models.City.id).all()
 
 
 def create_city(db: Session, city: schemas.CityCreate) -> models.City:
