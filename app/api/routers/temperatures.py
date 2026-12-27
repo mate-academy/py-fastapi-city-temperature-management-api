@@ -20,7 +20,16 @@ async def update_temperatures(
     db: Session = Depends(get_db),
     weather_service: OpenMeteoService = Depends(get_weather_service),
 ) -> TemperatureUpdateSummary:
-    cities = city_crud.get_cities(db=db, skip=0, limit=10_000)
+    cities = []
+    skip = 0
+    limit = 1_000
+    while True:
+        city_page = city_crud.get_cities(db=db, skip=skip, limit=limit)
+        cities.extend(city_page)
+        if len(city_page) < limit:
+            break
+        skip += len(city_page)
+
     return await weather_service.update_all_cities_temperatures(db=db, cities=cities)
 
 
