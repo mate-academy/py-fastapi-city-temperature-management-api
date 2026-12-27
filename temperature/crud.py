@@ -1,5 +1,6 @@
 from collections.abc import Sequence
 
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from temperature import models
@@ -9,7 +10,14 @@ async def get_temperatures(
     db: AsyncSession,
     city_id: int | None = None,
 ) -> Sequence[models.DBTemperature]:
-    pass
+    stmt = select(models.DBTemperature)
+
+    if city_id is not None:
+        stmt = stmt.where(models.DBTemperature.city_id == city_id)
+
+    temperatures = await db.scalars(stmt)
+
+    return temperatures.all()
 
 
 async def create_temperatures(
