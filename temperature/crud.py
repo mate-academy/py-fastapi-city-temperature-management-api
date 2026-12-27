@@ -15,8 +15,12 @@ async def get_temperatures(
     if city_id is not None:
         stmt = stmt.where(models.DBTemperature.city_id == city_id)
 
-    temperatures = await db.scalars(stmt)
+    stmt = stmt.order_by(
+        models.DBTemperature.date_time.desc(),
+        models.DBTemperature.id.desc(),
+    )
 
+    temperatures = await db.scalars(stmt)
     return temperatures.all()
 
 
