@@ -1,5 +1,5 @@
 import httpx
-
+from sqlalchemy import Sequence
 
 SEARCH_CITY_COORDS_URL = "https://geocoding-api.open-meteo.com/v1/search"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
@@ -41,8 +41,8 @@ async def get_temperature_by_coords(
 
 
 async def get_city_temperature(
-    city_name: str,
     client: httpx.AsyncClient,
+    city_name: str,
 ) -> float | None:
     coords = await get_city_coordinates(client, city_name)
     if coords is None:
