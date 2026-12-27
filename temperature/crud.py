@@ -24,4 +24,12 @@ async def create_temperatures(
     db: AsyncSession,
     temperatures_data: list[tuple[int, float]],
 ) -> list[models.DBTemperature]:
-    pass
+    new_temperatures = [
+        models.DBTemperature(city_id=city_id, temperature=temperature)
+        for city_id, temperature in temperatures_data
+    ]
+
+    db.add_all(new_temperatures)
+    await db.commit()
+
+    return new_temperatures
