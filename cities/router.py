@@ -1,18 +1,18 @@
 from fastapi import APIRouter, HTTPException, Response, status
 
 from cities import crud
-from cities.schemas import CityCreate, CityResponse
+from cities.schemas import CityCreate, City
 from database import DBSession
 
 router = APIRouter(prefix="/cities", tags=["cities"])
 
 
-@router.post("", response_model=CityResponse, status_code=status.HTTP_201_CREATED)
+@router.post("", response_model=City, status_code=status.HTTP_201_CREATED)
 def create_city(payload: CityCreate, db: DBSession):
     return crud.create_city(db, payload)
 
 
-@router.get("", response_model=list[CityResponse])
+@router.get("", response_model=list[City])
 def get_cities(db: DBSession):
     return crud.get_cities(db)
 

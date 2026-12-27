@@ -6,7 +6,7 @@ class CityCreate(BaseModel):
     additional_info: str | None = None
 
 
-class CityResponse(CityCreate):
+class City(CityCreate):
     id: int
 
     model_config = ConfigDict(from_attributes=True)

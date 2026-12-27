@@ -3,7 +3,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict
 
 
-class TemperatureResponse(BaseModel):
+class Temperature(BaseModel):
     id: int
     city_id: int
     date_time: datetime
