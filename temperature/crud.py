@@ -23,7 +23,7 @@ async def get_temperature_by_city_name(city_name: str):
 
     async with httpx.AsyncClient(timeout=10.0) as client:
         geo_resp = await client.get(
-            geo_url, params={"name": city_name, "count": 1, "language": "nen"}
+            geo_url, params={"name": city_name, "count": 1, "language": "en"}
         )
         geo_resp.raise_for_status()
         results = geo_resp.json().get("results")

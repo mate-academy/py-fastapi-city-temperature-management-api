@@ -12,11 +12,11 @@ router = APIRouter()
 DBDep = Annotated[AsyncSession, Depends(get_db)]
 
 
-@router.get("/cities", response_model=list[models.DBCity])
+@router.get("/cities", response_model=list[schemas.City])
 async def get_cities(db: DBDep):
     return await crud.get_all_cities(db)
 
-@router.post("/cities", response_model=models.DBCity)
+@router.post("/cities", response_model=schemas.City)
 async def create_city(
     city: models.DBCity,
     db: Annotated[AsyncSession, Depends(get_db)]
@@ -27,7 +27,7 @@ async def create_city(
 
     return await crud.create_city(db, city)
 
-@router.get("/cities/{city_id}", response_model=models.DBCity)
+@router.get("/cities/{city_id}", response_model=schemas.City)
 async def get_city(city_id: int, db: DBDep):
     db_city = await crud.get_city_by_id(db, city_id)
     if not db_city:

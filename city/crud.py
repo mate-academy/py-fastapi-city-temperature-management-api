@@ -9,17 +9,13 @@ async def get_all_cities(db: AsyncSession) -> list[models.DBCity]:
 
     return cities.all()
 
-async def get_city_by_id(
-    db: AsyncSession,
-    city_id: int
-) -> models.DBCity | None:
-    return await db.scalars(select(models.DBCity).where(models.DBCity.id == city_id))
+async def get_city_by_id(db: AsyncSession, city_id: int) -> models.DBCity | None:
+    result = await db.scalars(select(models.DBCity).where(models.DBCity.id == city_id))
+    return result.first()
 
-async def get_city_by_name(
-    db: AsyncSession,
-    name: str
-) -> models.DBCity | None:
-    return await db.scalars(select(models.DBCity).where(models.DBCity.name == name))
+async def get_city_by_name(db: AsyncSession, name: str) -> models.DBCity | None:
+    result = await db.scalars(select(models.DBCity).where(models.DBCity.name == name))
+    return result.first()
 
 async def create_city(
     db: AsyncSession,
