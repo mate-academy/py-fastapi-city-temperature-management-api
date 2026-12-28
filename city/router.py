@@ -18,7 +18,7 @@ async def get_cities(db: DBDep):
 
 @router.post("/cities", response_model=schemas.City)
 async def create_city(
-    city: models.DBCity,
+    city: schemas.CityCreate,
     db: Annotated[AsyncSession, Depends(get_db)]
 ):
     existing_city = await crud.get_city_by_name(db, city.name)
