@@ -1,5 +1,10 @@
+import asyncio
+import logging
+
 import httpx
 from sqlalchemy import Sequence
+
+logger = logging.getLogger(__name__)
 
 SEARCH_CITY_COORDS_URL = "https://geocoding-api.open-meteo.com/v1/search"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
@@ -50,3 +55,27 @@ async def get_city_temperature(
 
     latitude, longitude = coords
     return await get_temperature_by_coords(client, latitude, longitude)
+
+
+async def get_all_cities_temperature(
+    client: httpx.AsyncClient,
+    cities: Sequence[tuple[int, str]],
+) -> list[tuple[int, float]]:
+    tasks = [get_city_temperature(client, name) for _, name in cities]
+    temperatures = await asyncio.gather(*tasks, return_exceptions=True)
+
+    results: list[tuple[int, float]] = []
+
+    for (city_id, city_name), temp in zip(cities, temperatures, strict=True):
+        if isinstance(temp, BaseException):
+            logger.error(
+                "Failed to fetch temperature for %s: %r",
+                city_name,
+                temp,
+            )
+        elif temp is None:
+            logger.warning("Temperature not found for city: %s", city_name)
+        elif isinstance(temp, (int, float)):
+            results.append((city_id, float(temp)))
+
+    return results
