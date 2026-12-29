@@ -24,6 +24,7 @@ async def get_temperatures(db: DBSession, city_id: int | None = None):
 
     return []
 
+
 @router.post(
     "/update",
     response_model=list[schemas.TemperatureRead],
