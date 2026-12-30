@@ -25,12 +25,12 @@ The whole stack is asynchronous: FastAPI, SQLAlchemy 2.x (`AsyncSession`) with `
 ├── alembic/                  # migration environment and versions
 ├── city/
 │   ├── models.py             # SQLAlchemy model (DBCity)
-│   ├── schemas.py            # Pydantic schemas (CityCreate, CityRead)
+│   ├── schemas.py            # Pydantic schemas (CityCreate, City)
 │   ├── crud.py               # database access for cities
 │   └── router.py             # /cities endpoints
 ├── temperature/
 │   ├── models.py             # SQLAlchemy model (DBTemperature)
-│   ├── schemas.py            # Pydantic schema (TemperatureRead)
+│   ├── schemas.py            # Pydantic schema (Temperature)
 │   ├── crud.py               # database access for temperatures
 │   ├── service.py            # calls to the external weather API
 │   └── router.py             # /temperatures endpoints
