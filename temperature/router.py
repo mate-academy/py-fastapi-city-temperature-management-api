@@ -7,7 +7,7 @@ from temperature import schemas, crud, service
 router = APIRouter(prefix="/temperatures", tags=["temperatures"])
 
 
-@router.get("", response_model=list[schemas.TemperatureRead])
+@router.get("", response_model=list[schemas.Temperature])
 async def get_temperatures(db: DBSession, city_id: int | None = None):
     temperatures =  await crud.get_temperatures(db=db, city_id=city_id)
 
@@ -27,7 +27,7 @@ async def get_temperatures(db: DBSession, city_id: int | None = None):
 
 @router.post(
     "/update",
-    response_model=list[schemas.TemperatureRead],
+    response_model=list[schemas.Temperature],
     status_code=status.HTTP_201_CREATED,
 )
 async def update_temperatures(db: DBSession, client: HTTPXClient):
