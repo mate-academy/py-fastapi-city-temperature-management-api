@@ -7,14 +7,14 @@ from dependencies import DBSession
 router = APIRouter(prefix="/cities", tags=["cities"])
 
 
-@router.get("", response_model=list[schemas.CityRead])
+@router.get("", response_model=list[schemas.City])
 async def get_cities(db: DBSession):
     return await crud.get_all_cities(db=db)
 
 
 @router.post(
     "",
-    response_model=schemas.CityRead,
+    response_model=schemas.City,
     status_code=status.HTTP_201_CREATED,
 )
 async def create_city(city: schemas.CityCreate, db: DBSession):
@@ -28,7 +28,7 @@ async def create_city(city: schemas.CityCreate, db: DBSession):
         )
 
 
-@router.get("/{city_id}", response_model=schemas.CityRead)
+@router.get("/{city_id}", response_model=schemas.City)
 async def get_city(city_id: int, db: DBSession):
     city = await crud.get_city_by_id(db=db, city_id=city_id)
     if city is None:
@@ -39,7 +39,7 @@ async def get_city(city_id: int, db: DBSession):
     return city
 
 
-@router.put("/{city_id}", response_model=schemas.CityRead)
+@router.put("/{city_id}", response_model=schemas.City)
 async def update_city(city_id: int, city: schemas.CityCreate, db: DBSession):
     try:
         db_city = await crud.update_city(

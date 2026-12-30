@@ -11,7 +11,7 @@ class CityBase(BaseModel):
     additional_info: str | None = None
 
 
-class CityRead(CityBase):
+class City(CityBase):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
