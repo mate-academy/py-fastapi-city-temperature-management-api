@@ -20,14 +20,6 @@ async def get_city_by_id(
     return await db.get(models.DBCity, city_id)
 
 
-async def get_city_by_name(
-    db: AsyncSession,
-    city_name: str
-) -> models.DBCity | None:
-    stmt = select(models.DBCity).where(models.DBCity.name == city_name)
-    return await db.scalar(stmt)
-
-
 async def create_city(
     db: AsyncSession,
     city_in: schemas.CityCreate,
