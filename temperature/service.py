@@ -1,8 +1,8 @@
 import asyncio
 import logging
+from collections.abc import Sequence
 
 import httpx
-from sqlalchemy import Sequence
 
 logger = logging.getLogger(__name__)
 
