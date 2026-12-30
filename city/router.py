@@ -64,7 +64,7 @@ async def update_city(city_id: int, city: schemas.CityCreate, db: DBSession):
 
 @router.delete("/{city_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_city(city_id: int, db: DBSession):
-    is_deleted =  await crud.delete_city(db=db, city_id=city_id)
+    is_deleted = await crud.delete_city(db=db, city_id=city_id)
 
     if not is_deleted:
         raise HTTPException(
