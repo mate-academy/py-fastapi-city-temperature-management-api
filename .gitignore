@@ -6,6 +6,8 @@ __pycache__/
 # C extensions
 *.so
 
+.idea
+
 # Distribution / packaging
 .Python
 build/
@@ -25,6 +27,14 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
 
 # PyInstaller
 #  Usually these files are written by a python script from a template
